@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFA Agrotech: Derivative f'(x) in Harumanis Mango Growth</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- KaTeX for beautiful math formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        harumanis: {
+                            green: '#2E6F40',
+                            gold: '#FFB800',
+                            lightgreen: '#EAF5EC',
+                            dark: '#1E3E28'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .katex-display { margin: 0.5em 0; }
+        .interactive-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .7; transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
+
+    <!-- Header -->
+    <header class="bg-harumanis-dark text-white shadow-md border-b-4 border-harumanis-gold">
+        <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-harumanis-gold p-2.5 rounded-lg text-harumanis-dark">
+                    <i class="fa-solid fa-seedling text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold tracking-wider text-harumanis-gold uppercase block">SFA: Agrotech Bioscience Portal</span>
+                    <h1 class="text-2xl font-bold tracking-tight">Harumanis Mango Growth Rate Simulator</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-harumanis-green/40 px-3 py-1.5 rounded-full border border-harumanis-green text-xs font-medium text-emerald-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                Interactive Calculus Model
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 flex flex-col gap-8">
+        
+        <!-- Welcome & Scenario Box -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <div class="flex flex-col lg:flex-row gap-8 items-start">
+                <div class="lg:w-2/3 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-800 rounded-full text-xs font-semibold border border-amber-200">
+                        <i class="fa-solid fa-graduation-cap"></i> Undergraduate Bioscience Case Study
+                    </div>
+                    <h2 class="text-2xl font-bold text-harumanis-dark">The Bioscience Problem: Optimizing Harumanis Development</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        In Malaysian agrotechnology, managing the <strong>Harumanis mango (*Mangifera indica* 'Harumanis')</strong> requires precise knowledge of the fruit's physiological developmental stages. During its typical 12 to 14-week growth cycle following anthesis (flowering), the fruit exhibits a classical <strong>sigmoidal (logistic) growth curve</strong>. 
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        As an Agrotech researcher, simply knowing the weight of the fruit $f(x)$ isn't enough. We must study the <strong>derivative $f'(x)$ (instantaneous growth rate in grams/week)</strong>. The rate of change tells us exactly when the cell-expansion stage is peaking. This peak dictates the optimal window for targeted potassium-rich fertilizer application, intensive irrigation, and eventual harvest scheduling.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-harumanis-lightgreen/50 border border-harumanis-green/20 p-4 rounded-xl flex items-start gap-3">
+                            <i class="fa-solid fa-chart-line text-harumanis-green text-lg mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-harumanis-dark text-sm">Inflection Point ($f''(x) = 0$)</h4>
+                                <p class="text-xs text-slate-600">The moment of maximum absolute growth rate ($f'(x)$ is at its peak). Crucial physiological milestone.</p>
+                            </div>
+                        </div>
+                        <div class="bg-amber-50/50 border border-amber-200/50 p-4 rounded-xl flex items-start gap-3">
+                            <i class="fa-solid fa-weight-hanging text-amber-600 text-lg mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">Asymptotic Maturation</h4>
+                                <p class="text-xs text-slate-600">Growth rate approaches $0$. Fruit shifts energy from physical expansion to starch/sugar conversion.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Research Credentials -->
+                <div class="lg:w-1/3 bg-slate-50 rounded-xl p-5 border border-slate-200 w-full space-y-4">
+                    <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-book-open text-harumanis-green"></i> Real Malaysian Research Basis
+                    </h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        The mathematical parameters in this model are synthesized to match realistic growth dynamics documented by the following published authorities:
+                    </p>
+                    <ul class="space-y-3 text-xs text-slate-600">
+                        <li class="flex gap-2 items-start">
+                            <i class="fa-solid fa-circle-nodes text-harumanis-green mt-1 text-[8px]"></i>
+                            <span>
+                                <strong>MARDI Research Journal:</strong> 
+                                <em>"Physico-chemical changes of Harumanis mango during fruit development"</em> (analyzing weight over Weeks After Anthesis).
+                            </span>
+                        </li>
+                        <li class="flex gap-2 items-start">
+                            <i class="fa-solid fa-circle-nodes text-harumanis-green mt-1 text-[8px]"></i>
+                            <span>
+                                <strong>Department of Agriculture (DOA) Perlis:</strong> 
+                                <em>"Growth development and harvest index specifications of Harumanis Mango (Clone MA 224)"</em>.
+                            </span>
+                        </li>
+                    </ul>
+                    <div class="pt-2 border-t border-slate-200 text-center">
+                        <span class="text-[10px] font-mono text-slate-400">Target Weight Range: 350g – 480g</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulas & Theory Card -->
+        <section class="bg-harumanis-dark text-white rounded-2xl p-6 md:p-8 shadow-md">
+            <h3 class="text-xl font-bold mb-4 flex items-center gap-2 text-harumanis-gold">
+                <i class="fa-solid fa-calculator"></i> Mathematical Modeling: Logistic Function & Its Derivative
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                    <h4 class="text-sm font-semibold text-emerald-300 uppercase tracking-wider mb-2">1. The Growth Curve Function $f(x)$</h4>
+                    <p class="text-slate-300 text-sm mb-4">
+                        We model the fruit weight $f(x)$ in grams over time $x$ (in weeks) using the logistic growth function:
+                    </p>
+                    <div class="bg-harumanis-green/30 p-4 rounded-xl border border-harumanis-green/50 flex justify-center items-center overflow-x-auto">
+                        <span id="katex-fx" class="text-lg"></span>
+                    </div>
+                    <div class="mt-3 grid grid-cols-3 gap-2 text-xs text-slate-300 text-center">
+                        <div class="bg-black/20 p-2 rounded"><strong>$L = 450\text{g}$</strong><br>Asymptote (Max weight)</div>
+                        <div class="bg-black/20 p-2 rounded"><strong>$k = 0.6$</strong><br>Growth rate scale</div>
+                        <div class="bg-black/20 p-2 rounded"><strong>$x_0 = 7.0$</strong><br>Inflection week (Midpoint)</div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-emerald-300 uppercase tracking-wider mb-2">2. The Derivative $f'(x)$ (Instantaneous Growth Rate)</h4>
+                    <p class="text-slate-300 text-sm mb-4">
+                        By applying the chain rule and quotient rule, the derivative represents the velocity of weight gain (g/week):
+                    </p>
+                    <div class="bg-harumanis-green/30 p-4 rounded-xl border border-harumanis-green/50 flex justify-center items-center overflow-x-auto">
+                        <span id="katex-dfx" class="text-lg"></span>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+                        <i class="fa-solid fa-circle-info text-harumanis-gold mr-1"></i>
+                        <strong>Agrotech insight:</strong> Notice that $f'(x)$ can also be expressed directly in terms of current weight as: $k \cdot f(x) \cdot (1 - \frac{f(x)}{L})$. This is the classic bio-differential equation formulation.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Playground -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left Side: Interactive Chart -->
+            <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-harumanis-dark">Interactive Growth Curve Dynamics</h3>
+                            <p class="text-xs text-slate-500">Click anywhere on the graph or drag the slider to calculate the exact derivative.</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button id="btnPlay" class="px-4 py-2 bg-harumanis-green hover:bg-harumanis-dark text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+                                <i id="playIcon" class="fa-solid fa-play"></i> <span id="playText">Animate Development</span>
+                            </button>
+                            <button id="btnReset" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Container -->
+                    <div class="relative min-h-[350px] md:min-h-[400px] bg-slate-50 rounded-xl p-4 border border-slate-100">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Slider Control -->
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                    <label for="weekSlider" class="flex justify-between text-xs font-bold text-slate-600 mb-2">
+                        <span>Select Growth Stage: Weeks After Anthesis (WAA)</span>
+                        <span class="text-harumanis-green" id="sliderValDisplay">7.0 Weeks</span>
+                    </label>
+                    <input type="range" id="weekSlider" min="0" max="14" step="0.1" value="7" 
+                           class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-harumanis-green focus:outline-none">
+                    <div class="flex justify-between text-[10px] text-slate-400 px-1 mt-1">
+                        <span>Week 0 (Flowering / Anthesis)</span>
+                        <span>Week 7 (Peak Cell Division)</span>
+                        <span>Week 14 (Fully Mature Harvest)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Real-time Analysis Panel -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+                <!-- Interactive Output Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex-grow flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-harumanis-gold/10 rounded-full blur-xl pointer-events-none"></div>
+                    
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-8 h-8 rounded-full bg-harumanis-lightgreen flex items-center justify-center text-harumanis-green">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <h3 class="font-bold text-harumanis-dark">Agrotech Real-time Calculus</h3>
+                        </div>
+
+                        <!-- Outputs Display -->
+                        <div class="space-y-4">
+                            <!-- Selected Week -->
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 flex justify-between items-center">
+                                <span class="text-xs font-medium text-slate-500">Selected Time ($x$):</span>
+                                <span class="text-sm font-bold text-slate-800" id="statWeek">7.0 Weeks</span>
+                            </div>
+
+                            <!-- Fruit Weight f(x) -->
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-medium text-slate-500">Calculated Weight ($f(x)$):</span>
+                                    <span class="text-sm font-bold text-harumanis-dark" id="statWeight">225.00 grams</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                                    <div id="weightBar" class="bg-harumanis-green h-full" style="width: 50%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Instantaneous Growth Rate f'(x) -->
+                            <div class="bg-amber-50/50 p-3.5 rounded-xl border border-amber-200 flex flex-col">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-semibold text-amber-900">Growth Rate ($f'(x)$):</span>
+                                    <span class="text-lg font-black text-amber-700" id="statRate">67.50 g/week</span>
+                                </div>
+                                <span class="text-[10px] text-amber-800/80">Weight accumulation speed right at this millisecond.</span>
+                            </div>
+                        </div>
+
+                        <!-- Layman Interpretation Card -->
+                        <div class="mt-6 p-4 rounded-xl bg-harumanis-lightgreen/70 border border-harumanis-green/20">
+                            <h4 class="text-xs font-bold text-harumanis-dark uppercase tracking-wide flex items-center gap-1.5 mb-2">
+                                <i class="fa-solid fa-comment-dots text-harumanis-green"></i> Layman Translation
+                            </h4>
+                            <p id="laymanExplanation" class="text-xs text-slate-700 leading-relaxed">
+                                Loading physiological interpretation...
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Guide/Tip -->
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3 text-xs text-slate-400">
+                        <i class="fa-regular fa-lightbulb text-harumanis-gold text-base shrink-0 animate-bounce"></i>
+                        <span>Click dynamic locations on the chart lines to analyze and contrast curves!</span>
+                    </div>
+                </div>
+
+                <!-- Agrotechnological Milestones Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="font-bold text-harumanis-dark mb-4 text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-harumanis-gold"></i> Bioscience Phase Cheat-sheet
+                    </h3>
+                    <div class="space-y-3">
+                        <button onclick="jumpToWeek(2)" class="w-full text-left p-2 rounded-lg hover:bg-slate-50 border border-transparent hover:border-slate-100 transition flex justify-between items-center">
+                            <div>
+                                <span class="text-xs font-bold text-slate-700 block">Phase 1: Cell Division (Week 2)</span>
+                                <span class="text-[10px] text-slate-400">Low weight, extremely slow derivative</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                        </button>
+                        <button onclick="jumpToWeek(7)" class="w-full text-left p-2 rounded-lg hover:bg-slate-50 border border-transparent hover:border-slate-100 transition flex justify-between items-center">
+                            <div>
+                                <span class="text-xs font-bold text-harumanis-green block">Phase 2: Cell Expansion (Week 7)</span>
+                                <span class="text-[10px] text-slate-400">Rapid sigmoidal ascent, derivative peak</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                        </button>
+                        <button onclick="jumpToWeek(12)" class="w-full text-left p-2 rounded-lg hover:bg-slate-50 border border-transparent hover:border-slate-100 transition flex justify-between items-center">
+                            <div>
+                                <span class="text-xs font-bold text-slate-700 block">Phase 3: Mature Harvest (Week 12)</span>
+                                <span class="text-[10px] text-slate-400">Asymptote reached, derivative approaches 0</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Explanation and Application -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <h3 class="text-xl font-bold text-harumanis-dark mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-chalkboard-user"></i> Calculus Applied in Modern Agronomy
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">1</div>
+                    <h4 class="font-bold text-slate-800 text-sm">Targeted Fertilizer Application</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        When the derivative $f'(x)$ is accelerating positively (Weeks 4-6), the mango demands massive carbohydrate and nutrient transport. Applying high-potassium (K) fertilizer at the onset of this high-rate stage maximizes fruit size and skin quality.
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">2</div>
+                    <h4 class="font-bold text-slate-800 text-sm">Irrigation Management</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        The peak of the derivative curve (at Week 7) indicates when the fruit is physically sucking up water at its fastest velocity. Any drought stress right at this peak derivative week leads to fruit splitting or permanent stunting.
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">3</div>
+                    <h4 class="font-bold text-slate-800 text-sm">Predictive Yield Modeling</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        By calculating the instantaneous growth rate on-field, farm managers can predict the eventual weight of the harvest 5 weeks in advance, enabling early export contract negotiation for premium Malaysian Harumanis shipments.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-harumanis-dark text-slate-400 py-6 border-t border-slate-800 text-center text-xs mt-12">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>Designed for SFA: Agrotech Bioscience Undergraduates &bull; Department of Agricultural Technology, Malaysia</p>
+            <p class="text-[10px] text-slate-500">&copy; 2026 Interactive Agrotech Bioscience Simulators. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Simulator Logic -->
+    <script>
+        // Parameters for Logistic Growth (Harumanis Model)
+        const L = 450;    // Maximum Weight (g)
+        const k = 0.6;    // Growth rate parameter
+        const x0 = 7.0;   // Midpoint of maximum growth (weeks)
+
+        // Calculus Functions
+        function getWeight(x) {
+            return L / (1 + Math.exp(-k * (x - x0)));
+        }
+
+        function getGrowthRate(x) {
+            const expTerm = Math.exp(-k * (x - x0));
+            return (L * k * expTerm) / Math.pow(1 + expTerm, 2);
+        }
+
+        // Initialize KaTeX formulas
+        window.addEventListener('DOMContentLoaded', () => {
+            katex.render("f(x) = \\frac{L}{1 + e^{-k(x - x_0)}} \\implies f(x) = \\frac{450}{1 + e^{-0.6(x - 7.0)}}", document.getElementById('katex-fx'), {
+                throwOnError: false,
+                displayMode: true
+            });
+            katex.render("f'(x) = \\frac{L \\cdot k \\cdot e^{-k(x - x_0)}}{(1 + e^{-k(x - x_0)})^2} \\implies f'(x) = \\frac{270 \\cdot e^{-0.6(x - 7.0)}}{(1 + e^{-0.6(x - 7.0)})^2}", document.getElementById('katex-dfx'), {
+                throwOnError: false,
+                displayMode: true
+            });
+            updateMetrics(7.0); // Default to week 7 on load
+        });
+
+        // Generate Dataset points for Chart
+        const dataWeeks = [];
+        const weightData = [];
+        const rateData = [];
+        
+        for (let w = 0; w <= 14; w += 0.2) {
+            const weekRounded = parseFloat(w.toFixed(1));
+            dataWeeks.push(weekRounded);
+            weightData.push(getWeight(weekRounded));
+            rateData.push(getGrowthRate(weekRounded));
+        }
+
+        // Chart.js Setup
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        let activePointIndex = 35; // index of week 7.0 in the data (0.2 increments, so 7.0/0.2 = 35)
+
+        // Custom vertical line plugin to mark current selection
+        const verticalLinePlugin = {
+            id: 'verticalLine',
+            afterDraw: (chart) => {
+                if (chart.tooltip?._active && chart.tooltip._active.length) {
+                    const activePoint = chart.tooltip._active[0];
+                    const ctx = chart.ctx;
+                    const x = activePoint.element.x;
+                    const topY = chart.scales.y.top;
+                    const bottomY = chart.scales.y.bottom;
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.moveTo(x, topY);
+                    ctx.lineTo(x, bottomY);
+                    ctx.lineWidth = 1.5;
+                    ctx.setLineDash([6, 6]);
+                    ctx.strokeStyle = '#2E6F40';
+                    ctx.stroke();
+                    ctx.restore();
+                } else {
+                    // Fallback visual line if nothing hovered but a point is selected
+                    const x = chart.scales.x.getPixelForValue(dataWeeks[activePointIndex]);
+                    const ctx = chart.ctx;
+                    const topY = chart.scales.y.top;
+                    const bottomY = chart.scales.y.bottom;
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.moveTo(x, topY);
+                    ctx.lineTo(x, bottomY);
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([4, 4]);
+                    ctx.strokeStyle = '#2E6F40';
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
+        };
+
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dataWeeks,
+                datasets: [
+                    {
+                        label: 'Fruit Weight (f(x) in grams)',
+                        data: weightData,
+                        borderColor: '#2E6F40',
+                        backgroundColor: 'rgba(46, 111, 64, 0.05)',
+                        borderWidth: 3,
+                        yAxisID: 'y',
+                        fill: true,
+                        tension: 0.2,
+                        pointRadius: (context) => context.dataIndex === activePointIndex ? 8 : 0,
+                        pointBackgroundColor: '#FFB800',
+                        pointBorderColor: '#1E3E28',
+                        pointBorderWidth: 2,
+                    },
+                    {
+                        label: "Growth Rate (f'(x) in g/week)",
+                        data: rateData,
+                        borderColor: '#FFB800',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        yAxisID: 'y1',
+                        tension: 0.2,
+                        pointRadius: (context) => context.dataIndex === activePointIndex ? 8 : 0,
+                        pointBackgroundColor: '#2E6F40',
+                        pointBorderColor: '#FFB800',
+                        pointBorderWidth: 2,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: { size: 11, weight: 'bold' }
+                        }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        callbacks: {
+                            title: (tooltipItems) => `Week ${tooltipItems[0].label} After Anthesis`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Weeks After Anthesis (WAA)',
+                            font: { weight: 'bold' }
+                        },
+                        grid: { display: false }
+                    },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: 'Fruit Weight (grams)',
+                            font: { color: '#2E6F40', weight: 'bold' }
+                        },
+                        min: 0,
+                        max: 500
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: {
+                            display: true,
+                            text: 'Growth Velocity (g/week)',
+                            font: { color: '#FFB800', weight: 'bold' }
+                        },
+                        grid: { drawOnChartArea: false },
+                        min: 0,
+                        max: 80
+                    }
+                },
+                onClick: (e) => {
+                    const activePoints = growthChart.getElementsAtEventForMode(e, 'nearest', { intersect: false }, true);
+                    if (activePoints.length > 0) {
+                        const index = activePoints[0].index;
+                        const week = dataWeeks[index];
+                        updateFromChartInteraction(week, index);
+                    }
+                }
+            },
+            plugins: [verticalLinePlugin]
+        });
+
+        // UI Element Selectors
+        const weekSlider = document.getElementById('weekSlider');
+        const sliderValDisplay = document.getElementById('sliderValDisplay');
+        const statWeek = document.getElementById('statWeek');
+        const statWeight = document.getElementById('statWeight');
+        const statRate = document.getElementById('statRate');
+        const weightBar = document.getElementById('weightBar');
+        const laymanExplanation = document.getElementById('laymanExplanation');
+        
+        const btnPlay = document.getElementById('btnPlay');
+        const btnReset = document.getElementById('btnReset');
+        const playIcon = document.getElementById('playIcon');
+        const playText = document.getElementById('playText');
+
+        // Update Dashboard Metrics and lay explanations based on calculated values
+        function updateMetrics(week) {
+            const weight = getWeight(week);
+            const rate = getGrowthRate(week);
+
+            // Text outputs
+            statWeek.textContent = `${week.toFixed(1)} Weeks`;
+            statWeight.textContent = `${weight.toFixed(2)} grams`;
+            statRate.textContent = `${rate.toFixed(2)} g/week`;
+            
+            // Progress Bar representing percentage of maximum expected fruit weight (450g)
+            const percentage = (weight / L) * 100;
+            weightBar.style.width = `${percentage}%`;
+
+            // Layman explanation selector (Physiological Context analysis)
+            let explanation = "";
+            if (week >= 0 && week < 3.5) {
+                explanation = `🥚 <strong>Early Ovary Development:</strong> The fruit is very tiny (< 25g) and expanding at a tiny, near-constant rate of <strong>${rate.toFixed(1)} g/week</strong>. Cell division is occurring inside, but macroscopic volume growth is minimal. There's no major nutrient transport pressure yet.`;
+            } else if (week >= 3.5 && week < 5.5) {
+                explanation = `🌱 <strong>Onset of Expansion:</strong> The growth rate is ramping up! The derivative has jumped to <strong>${rate.toFixed(1)} g/week</strong>. The mango is now visibly growing day by day. Potassium application is highly effective right now to facilitate healthy starch deposits.`;
+            } else if (week >= 5.5 && week < 8.5) {
+                explanation = `🚀 <strong>Inflection Peak (Maximum Velocity):</strong> Growth rate is at its highest, peaking at nearly <strong>${rate.toFixed(1)} g/week</strong>! The cells inside are filling with water and stretching rapidly. If you starve the tree of water or nitrogen now, you will critically stunt the fruit weight and face heavy loss.`;
+            } else if (week >= 8.5 && week < 11.5) {
+                explanation = `⚖️ <strong>Growth Deceleration:</strong> Even though the fruit is very heavy (~${weight.toFixed(0)}g), its derivative (velocity) has dropped back to <strong>${rate.toFixed(1)} g/week</strong>. Physical stretching is concluding. The fruit is moving focus from growth to metabolic sugar and dry matter accumulation.`;
+            } else {
+                explanation = `🥭 <strong>Full Physiological Maturity (Harvest ready):</strong> The growth velocity approaches zero (<strong>${rate.toFixed(1)} g/week</strong>). The physical weight has plateaued around <strong>${weight.toFixed(0)}g</strong> (ideal premium Harumanis export size). Harvesting should begin before sap pressure degrades the skin quality!`;
+            }
+
+            laymanExplanation.innerHTML = explanation;
+        }
+
+        // Synchronization helper when slider moves
+        weekSlider.addEventListener('input', (e) => {
+            const week = parseFloat(e.target.value);
+            sliderValDisplay.textContent = `${week.toFixed(1)} Weeks`;
+            
+            // Locate closest index in dataWeeks
+            const index = Math.round(week / 0.2);
+            activePointIndex = index;
+            
+            updateMetrics(week);
+            growthChart.update('none'); // silent update without reset transition
+        });
+
+        // Trigger when clicking graph directly
+        function updateFromChartInteraction(week, index) {
+            activePointIndex = index;
+            weekSlider.value = week;
+            sliderValDisplay.textContent = `${week.toFixed(1)} Weeks`;
+            updateMetrics(week);
+            growthChart.update();
+        }
+
+        // Jump button presets
+        function jumpToWeek(week) {
+            const index = Math.round(week / 0.2);
+            updateFromChartInteraction(week, index);
+        }
+
+        // Animation Player Variable
+        let animationInterval = null;
+
+        function stopAnimation() {
+            clearInterval(animationInterval);
+            animationInterval = null;
+            playIcon.className = "fa-solid fa-play";
+            playText.textContent = "Animate Development";
+        }
+
+        btnPlay.addEventListener('click', () => {
+            if (animationInterval) {
+                stopAnimation();
+            } else {
+                playIcon.className = "fa-solid fa-pause";
+                playText.textContent = "Pause Animation";
+                
+                // If slider is near the end, start from the beginning
+                if (parseFloat(weekSlider.value) >= 13.8) {
+                    weekSlider.value = 0;
+                }
+
+                animationInterval = setInterval(() => {
+                    let currentVal = parseFloat(weekSlider.value);
+                    currentVal += 0.2;
+                    if (currentVal > 14) {
+                        currentVal = 14;
+                        stopAnimation();
+                    }
+                    weekSlider.value = currentVal;
+                    sliderValDisplay.textContent = `${currentVal.toFixed(1)} Weeks`;
+                    
+                    const index = Math.round(currentVal / 0.2);
+                    activePointIndex = index;
+                    
+                    updateMetrics(currentVal);
+                    growthChart.update('none');
+                }, 100);
+            }
+        });
+
+        btnReset.addEventListener('click', () => {
+            stopAnimation();
+            updateFromChartInteraction(7.0, 35);
+        });
+    </script>
+</body>
+</html>
